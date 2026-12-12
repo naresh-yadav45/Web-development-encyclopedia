@@ -1,0 +1,111 @@
+import type { QuizQuestion } from '../types';
+
+const q = (prompt: string, options: string[], answer: number, explanation: string): QuizQuestion => ({ prompt, options, answer, explanation });
+
+export const quizzes: Record<string, QuizQuestion[]> = {
+  html: [
+    q('Which element should appear only once per page and hold its primary content?', ['<section>', '<main>', '<article>', '<aside>'], 1, 'The main element marks the dominant content landmark and should be unique on a page.'),
+    q('What is the purpose of the alt attribute on an image?', ['Sets image size', 'Provides alternative text for accessibility', 'Adds a tooltip', 'Controls caching'], 1, 'alt text describes the image for screen readers and shows if the image fails to load.'),
+    q('Which input type gives built-in email format validation?', ['text', 'mail', 'email', 'string'], 2, 'type="email" lets the browser validate the format and show an email keyboard on mobile.'),
+    q('Which is a void element?', ['<p>', '<div>', '<img>', '<span>'], 2, 'img has no content and no closing tag, so it is a void element.'),
+    q('Why add a lang attribute to the html element?', ['It speeds up loading', 'It helps screen readers and translators', 'It enables CSS', 'It is required for scripts'], 1, 'The language lets assistive technology pronounce text correctly and helps translation tools.'),
+  ],
+  css: [
+    q('Which box-sizing value includes padding and border in the declared width?', ['content-box', 'border-box', 'padding-box', 'margin-box'], 1, 'border-box makes width include padding and border, which is easier to reason about.'),
+    q('Which property aligns flex items along the main axis?', ['align-items', 'justify-content', 'align-content', 'place-items'], 1, 'justify-content distributes items along the main axis.'),
+    q('Which selector has the highest specificity?', ['.card', 'div', '#hero', 'p.note'], 2, 'An id selector outranks classes and element selectors.'),
+    q('What does 1fr mean in grid-template-columns?', ['One pixel', 'One fraction of free space', 'One font ratio', 'One frame'], 1, 'fr distributes the remaining free space in proportion to the values.'),
+    q('Which properties are cheapest to animate?', ['width and height', 'top and left', 'transform and opacity', 'margin and padding'], 2, 'transform and opacity avoid layout and can be GPU accelerated.'),
+  ],
+  javascript: [
+    q('What does typeof null return?', ['"null"', '"undefined"', '"object"', '"number"'], 2, 'This is a long-standing quirk of the language: typeof null is "object".'),
+    q('In which order do these run: sync code, setTimeout(0), Promise.then?', ['timeout, promise, sync', 'sync, promise, timeout', 'promise, sync, timeout', 'sync, timeout, promise'], 1, 'Synchronous code runs first, then microtasks (promises), then macrotasks (timers).'),
+    q('Which keyword declares a block-scoped variable that cannot be reassigned?', ['var', 'let', 'const', 'static'], 2, 'const creates a block-scoped binding that cannot be reassigned.'),
+    q('What does the ?? operator do?', ['Logical AND', 'Falls back only for null or undefined', 'Falls back for any falsy value', 'Compares types'], 1, 'Nullish coalescing uses the right side only when the left is null or undefined.'),
+    q('What is a closure?', ['A function that remembers variables from its creation scope', 'A way to close the browser', 'An immediately finished promise', 'A private class'], 0, 'Closures keep access to their outer scope variables even after the outer function returns.'),
+  ],
+  typescript: [
+    q('Which type is the type-safe alternative to any?', ['object', 'unknown', 'never', 'void'], 1, 'unknown forces you to narrow a value before using it.'),
+    q('What is a discriminated union?', ['A union with a shared literal property used to narrow types', 'An intersection of interfaces', 'A union of only primitives', 'An enum alias'], 0, 'A shared literal field such as kind lets TypeScript narrow each member precisely.'),
+    q('What does Partial<T> do?', ['Makes all properties optional', 'Makes all properties readonly', 'Removes undefined', 'Picks a few keys'], 0, 'Partial<T> makes every property of T optional.'),
+    q('What happens to TypeScript types at runtime?', ['They are enforced by the browser', 'They are erased during compilation', 'They become comments in JSON', 'They are converted to classes'], 1, 'Types are removed during compilation, so they do not exist at runtime.'),
+    q('Which creates a fixed-length array with typed positions?', ['A tuple', 'An enum', 'A Set', 'An interface'], 0, 'Tuples such as [string, number] fix both length and element types.'),
+  ],
+  react: [
+    q('Why do list items need a key?', ['For styling', 'To help React identify items between renders', 'To sort the list', 'To enable events'], 1, 'Stable keys let React match old and new elements and preserve state correctly.'),
+    q('When does useEffect with an empty dependency array run?', ['Every render', 'Only after the first render (mount)', 'Never', 'Before render'], 1, 'An empty array means the effect runs once after mount and cleans up on unmount.'),
+    q('How should you update an array in state?', ['push then setState with same array', 'Create a new array with spread', 'Edit by index directly', 'Use a ref'], 1, 'State must be updated immutably so React sees a new reference.'),
+    q('What does useRef return?', ['A state setter', 'A mutable object that persists without re-rendering', 'A memoized function', 'A context value'], 1, 'ref.current persists across renders and changing it does not cause a re-render.'),
+    q('Props in React are...', ['Read-only inputs from the parent', 'Mutable local state', 'Global variables', 'CSS variables'], 0, 'A component must never modify its props.'),
+  ],
+  nextjs: [
+    q('Which directory holds routes in the App Router?', ['pages', 'app', 'routes', 'src/views'], 1, 'The App Router lives in the app directory, while pages is the older Pages Router.'),
+    q('Components in the App Router are by default...', ['Client Components', 'Server Components', 'Static HTML only', 'Web Components'], 1, 'Components are Server Components unless you add "use client".'),
+    q('Which file defines an API endpoint in the App Router?', ['api.ts', 'route.ts', 'handler.ts', 'server.ts'], 1, 'route.ts exports functions named after HTTP methods.'),
+    q('Which env variables are exposed to the browser?', ['All of them', 'Those starting with NEXT_PUBLIC_', 'Those in .env.local', 'None'], 1, 'Only NEXT_PUBLIC_ variables are inlined into client bundles.'),
+    q('Which hook should you import for navigation in the App Router?', ['next/router', 'next/navigation', 'react-router', 'next/link'], 1, 'useRouter in the App Router comes from next/navigation.'),
+  ],
+  nodejs: [
+    q('Node.js runs JavaScript using which engine?', ['SpiderMonkey', 'V8', 'JavaScriptCore', 'Chakra'], 1, 'Node.js is built on Google\'s V8 engine.'),
+    q('Which module builds OS-independent file paths?', ['fs', 'path', 'os', 'url'], 1, 'path.join and path.resolve handle separators correctly.'),
+    q('What is the advantage of streams?', ['They process data in chunks with low memory use', 'They are always faster than any API', 'They avoid errors', 'They replace databases'], 0, 'Streams handle data incrementally instead of loading everything into memory.'),
+    q('Which runs first: process.nextTick or a promise callback?', ['Promise callback', 'process.nextTick', 'Same time', 'setImmediate'], 1, 'nextTick callbacks run before promise microtasks.'),
+    q('What is package-lock.json for?', ['Locking exact dependency versions', 'Locking files', 'Setting passwords', 'Compiling code'], 0, 'It records the exact tree of installed versions for reproducible installs.'),
+  ],
+  expressjs: [
+    q('What must a middleware do?', ['Return a value', 'Call next() or end the response', 'Throw an error', 'Return a promise'], 1, 'Otherwise the request hangs.'),
+    q('How many parameters does error-handling middleware have?', ['2', '3', '4', '5'], 2, 'Error handlers have the signature (err, req, res, next).'),
+    q('Which middleware parses JSON bodies?', ['express.json()', 'express.body()', 'express.parse()', 'bodyText()'], 0, 'express.json() populates req.body for JSON requests.'),
+    q('Where are route parameters such as /users/:id available?', ['req.query', 'req.params', 'req.body', 'req.headers'], 1, 'Route parameters live in req.params as strings.'),
+    q('What does CORS middleware control?', ['Which origins browsers allow to read responses', 'Database access', 'File uploads', 'Compression'], 0, 'CORS headers tell browsers which other origins may read your responses.'),
+  ],
+  databases: [
+    q('Which MongoDB operator increments a numeric field?', ['$set', '$inc', '$push', '$add'], 1, '$inc adds the given amount to a field.'),
+    q('In SQL, which clause filters groups after aggregation?', ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'], 1, 'HAVING filters after GROUP BY; WHERE filters rows before grouping.'),
+    q('Which join returns all rows from the left table even without matches?', ['INNER JOIN', 'LEFT JOIN', 'CROSS JOIN', 'SELF JOIN'], 1, 'LEFT JOIN keeps every left row and fills right columns with NULL when there is no match.'),
+    q('What do indexes trade off?', ['Faster reads for slower writes and more storage', 'Security for speed', 'Memory for CPU', 'Nothing'], 0, 'Indexes speed up lookups but add work to inserts, updates and use storage.'),
+    q('What does ACID Atomicity guarantee?', ['All statements succeed or none do', 'Data is encrypted', 'Queries are fast', 'Tables are normalized'], 0, 'A transaction is all-or-nothing.'),
+  ],
+  'rest-apis': [
+    q('Which HTTP method is idempotent and replaces a resource?', ['POST', 'PUT', 'PATCH', 'CONNECT'], 1, 'PUT replaces a resource and repeating it gives the same result.'),
+    q('What does status code 404 mean?', ['Unauthorized', 'Forbidden', 'Not Found', 'Server Error'], 2, '404 means the resource was not found.'),
+    q('Which status means the user is not authenticated?', ['401', '403', '404', '409'], 0, '401 means authentication is missing or invalid; 403 means authenticated but not allowed.'),
+    q('Why is cursor pagination often better than offset for large datasets?', ['It is stable and fast on deep pages', 'It needs no index', 'It returns all data', 'It is easier to type'], 0, 'Cursors avoid skipping rows and deep-offset scans.'),
+    q('What status code should a successful resource creation return?', ['200', '201', '204', '301'], 1, '201 Created, ideally with a Location header.'),
+  ],
+  authentication: [
+    q('Which algorithm family is appropriate for password hashing?', ['MD5', 'SHA-256 alone', 'Argon2id or bcrypt', 'Base64'], 2, 'Password hashes must be slow and salted: Argon2id, bcrypt or scrypt.'),
+    q('Is the payload of a JWT encrypted?', ['Yes, always', 'No, it is only encoded and signed', 'Only with HS256', 'Only in cookies'], 1, 'The payload is Base64URL encoded and readable; do not put secrets in it.'),
+    q('What does HTTP 403 indicate?', ['Not logged in', 'Logged in but not permitted', 'Server crashed', 'Page moved'], 1, '403 Forbidden means the identity is known but lacks permission.'),
+    q('Why rotate refresh tokens?', ['To detect theft when an old token is reused', 'To make them shorter', 'To save database space', 'To avoid HTTPS'], 0, 'Rotation makes reuse of a stolen token detectable.'),
+    q('Does hiding a route in the frontend secure it?', ['Yes', 'No, the server must enforce access', 'Only for admins', 'Only with React Router'], 1, 'Frontend guards improve UX only; the server must verify every request.'),
+  ],
+  'git-github': [
+    q('Which command downloads remote changes without merging?', ['git pull', 'git fetch', 'git clone', 'git push'], 1, 'git fetch updates remote-tracking branches only.'),
+    q('What does git add do?', ['Commits files', 'Stages changes for the next commit', 'Pushes to GitHub', 'Creates a branch'], 1, 'It moves changes to the staging area.'),
+    q('Which should you avoid rebasing?', ['Local feature branches', 'Shared, already-pushed branches', 'Your own draft commits', 'Fixup commits'], 1, 'Rebasing rewrites history, which breaks collaborators on shared branches.'),
+    q('What does .gitignore do to files already committed?', ['Removes them automatically', 'Nothing, they stay tracked', 'Deletes them from history', 'Encrypts them'], 1, 'You must run git rm --cached to stop tracking them.'),
+    q('What is a pull request?', ['A request to download code', 'A proposal to merge changes with review', 'A Git command', 'A backup'], 1, 'PRs are a GitHub workflow for reviewing and discussing changes before merging.'),
+  ],
+  'web-security': [
+    q('Which is the safest way to insert untrusted text into the DOM?', ['innerHTML', 'textContent', 'document.write', 'eval'], 1, 'textContent treats the value as text, not markup.'),
+    q('How do you prevent SQL injection?', ['Escape quotes manually', 'Use parameterized queries', 'Use longer queries', 'Hide table names'], 1, 'Parameters keep data separate from SQL code.'),
+    q('Which cookie flag hides the cookie from JavaScript?', ['Secure', 'HttpOnly', 'SameSite', 'Path'], 1, 'HttpOnly prevents document.cookie from reading it.'),
+    q('What does CSP primarily help reduce?', ['Slow loading', 'XSS impact', 'Database load', 'CSS errors'], 1, 'A strict Content Security Policy limits which scripts can run.'),
+    q('CORS is a defense for...', ['Browsers restricting cross-origin reads, not a replacement for auth', 'Servers against all attackers', 'Database encryption', 'Password storage'], 0, 'CORS is enforced by browsers and does not replace authentication.'),
+  ],
+  deployment: [
+    q('What should you do before deploying?', ['Run a production build locally', 'Delete tests', 'Commit .env', 'Disable HTTPS'], 0, 'Production builds can reveal issues dev mode hides.'),
+    q('Why does a React SPA return 404 on page refresh at /dashboard?', ['Missing server rewrite to index.html', 'Bad CSS', 'Wrong npm version', 'Too many images'], 0, 'The server must serve index.html for client-side routes.'),
+    q('Which DNS record maps a name to an IPv4 address?', ['A', 'MX', 'TXT', 'CNAME'], 0, 'An A record maps a hostname to an IPv4 address.'),
+    q('What does CI stand for?', ['Continuous Integration', 'Code Inspection', 'Cloud Infrastructure', 'Central Index'], 0, 'CI automatically builds and tests each change.'),
+    q('Variables prefixed with VITE_ are...', ['Private server secrets', 'Embedded in the public client bundle', 'Encrypted', 'Ignored'], 1, 'Anything embedded in the client bundle is visible to users.'),
+  ],
+  'system-design': [
+    q('What does a load balancer do?', ['Distributes traffic across servers', 'Stores data', 'Compiles code', 'Encrypts passwords'], 0, 'It spreads requests across healthy servers.'),
+    q('Which caching pattern checks the cache first, then the database?', ['Cache-aside', 'Write-behind only', 'Sharding', 'Replication'], 0, 'In cache-aside the application loads data into the cache on a miss.'),
+    q('Horizontal scaling means...', ['Adding more machines', 'Bigger machine', 'Faster disks', 'More RAM only'], 0, 'Horizontal scaling adds machines; vertical scaling enlarges one machine.'),
+    q('Why make consumers of a message queue idempotent?', ['Messages can be delivered more than once', 'To make queues faster', 'To avoid databases', 'To skip retries'], 0, 'At-least-once delivery can repeat messages, so handling must be safe to repeat.'),
+    q('What problem do read replicas mainly address?', ['Read-heavy load', 'Write conflicts', 'Authentication', 'CSS size'], 0, 'Replicas serve reads, taking load off the primary.'),
+  ],
+};
