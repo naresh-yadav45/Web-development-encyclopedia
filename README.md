@@ -18,25 +18,8 @@ Everything runs locally: no API keys, no database, no backend.
 - Learning paths (7), a visual roadmap, a resources page
 - Light and dark theme (persisted), responsive layout and mobile drawer navigation
 
-## Tech stack
 
-React 18, TypeScript, Vite, Tailwind CSS 3, React Router DOM 6, Lucide React, react-syntax-highlighter.
 
-## Getting started
-
-```bash
-npm install
-npm run dev
-```
-
-Open the URL printed by Vite (usually http://localhost:5173).
-
-## Build
-
-```bash
-npm run build     # type-checks and creates dist/
-npm run preview   # serves the production build locally
-```
 
 ## Project structure
 
@@ -59,11 +42,3 @@ src/
   utils/         helpers, search
   types/         Shared TypeScript types
 ```
-
-## Adding a lesson
-
-Add a `t(...)` entry to the module file in `src/data/topics/`. The slug, sidebar entry, search index, roadmap counts and progress tracking update automatically.
-
-## Deployment
-
-`vercel.json` rewrites all routes to `index.html`, so the app works on Vercel as is. For Netlify add a redirect from `/*` to `/index.html` with status 200.
